@@ -1,0 +1,234 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+% ---------- 断行容差 ----------
+\emergencystretch=3em
+
+% ---------- 字体 ----------
+\setCJKmainfont{Kaiti SC}
+
+% ---------- 配色（沿用讲义笔记风格） ----------
+\definecolor{ptblue}{HTML}{3A7CA5}
+\definecolor{ptgreen}{HTML}{2E8B57}
+\definecolor{lightgreen}{HTML}{F1F8F2}
+\definecolor{softgray}{HTML}{F6F8FA}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ptblue,
+    urlcolor=ptblue,
+    citecolor=ptgreen
+}
+
+% ---------- 数学算子 ----------
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\ord}{ord}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ptblue}KP 系列学习笔记与研究方向初探}
+\fancyhead[R]{\color{ptblue}第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ptblue}\leaders\hrule height 0.5pt\hfill}}
+
+% ---------- 标题样式 ----------
+\ctexset{
+  section = {
+    format = {\zihao{3}\bfseries\color{ptblue!75!black}},
+    beforeskip = 20pt, afterskip = 10pt
+  },
+  subsection = {
+    format = {\zihao{4}\bfseries\color{ptblue!75!black}},
+    beforeskip = 14pt, afterskip = 6pt
+  }
+}
+
+% ---------- 定理 / 要点盒子 ----------
+\newtcolorbox{notebox}[1]{
+    enhanced, breakable,
+    colback=lightgreen, colframe=ptblue!55!black,
+    title={\color{white}\bfseries #1},
+    fonttitle=\zihao{-4},
+    attach boxed title to top left={xshift=3mm,yshift=-3mm},
+    boxed title style={colback=ptblue,sharp corners},
+    before skip=14pt, after skip=12pt
+}
+
+\newtcolorbox{ideabox}[1]{
+    enhanced, breakable,
+    colback=softgray, colframe=ptgreen!65!black,
+    title={\color{white}\bfseries #1},
+    fonttitle=\zihao{-4},
+    attach boxed title to top left={xshift=3mm,yshift=-3mm},
+    boxed title style={colback=ptgreen,sharp corners},
+    before skip=14pt, after skip=12pt
+}
+
+\begin{document}
+
+% ==================== 标题区 ====================
+\begin{center}
+    {\zihao{2}\bfseries\color{ptblue!75!black} KP 系列学习笔记与未来研究方向初探}\\[0.5em]
+    {\zihao{4}\color{ptgreen} ——可积系统研究所研一阶段文献研读与论文写作雏形梳理}\\[0.8em]
+    {\zihao{-4}\color{gray} 作者：可积系统研究所硕士一年级在读 \quad|\quad 整理日期：\today}
+\end{center}
+
+\vspace{4pt}
+\begin{tcolorbox}[colback=softgray, colframe=ptblue!40, boxrule=0.6pt]
+\textbf{说明：}本文档并非正式学术论文，而是本人进入可积系统研究所研一阶段后，围绕经典 KP（Kadomtsev--Petviashvili）系列讲义与基础文献整理的学习笔记，以及对后续开题与第一篇论文写作方向的初步构想。文中主要梳理了拟微分算子、Lax 方程、Sato 理论、$\tau$ 函数、双线性恒等式与对称性之间的主线逻辑，并结合自身兴趣提出若干后续可切入的具体问题。
+\end{tcolorbox}
+
+\tableofcontents
+\vspace{8pt}
+
+% ==================== 第一节 ====================
+\section{学习背景与整体知识脉络}
+
+在经典可积系统的研究中，KdV 方程是 $(1+1)$ 维孤子理论的原型，而 KP 方程则是将其自然推广至 $(2+1)$ 维的代表性非线性偏微分方程：
+\[
+    \partial_x \bigl(4 u_t - u_{xxx} - 12 u u_x\bigr) = 3 u_{yy}.
+\]
+在研一上学期系统研读研究所《可积系统讲义（KP 系列）》的过程中，最直观的感受是：KP 系列的优美之处并不只是单个偏微分方程的可解性，而在于它可以通过\textbf{多种彼此等价的代数与分析框架}统一刻画。将讲义各章内容串联起来，可以概括为如下一条核心主线：
+\[
+    \text{拟微分算子代数}
+    \longrightarrow \text{Lax / ZS 方程}
+    \longrightarrow \text{Sato 方程与波函数}
+    \longrightarrow \text{双线性恒等式与 }\tau\text{ 函数}
+    \longrightarrow \text{Fay / Hirota 方程与对称性}.
+\]
+
+% ==================== 第二节 ====================
+\section{KP 系列核心理论梳理}
+
+\subsection{拟微分算子与广义 Leibniz 规则}
+
+设 $\partial = \partial_x$，形式拟微分算子（$\Psi\mathrm{DO}$）定义为
+\[
+    P = \sum_{i=-\infty}^{N} a_i(x)\,\partial^i,
+\]
+其中系数 $a_i$ 属于某个微分代数。算子自然分解为微分部分与负幂积分部分：
+\[
+    P = P_{\ge 0} + P_{<0}, \qquad
+    P_{\ge 0} = \sum_{i=0}^{N} a_i \partial^i, \qquad
+    P_{<0} = \sum_{i=-\infty}^{-1} a_i \partial^i.
+\]
+两个拟微分算子的乘法由广义 Leibniz 规则决定：
+\[
+    \partial^n \circ f = \sum_{k=0}^{\infty} \binom{n}{k} f^{(k)} \partial^{n-k},
+    \qquad n \in \mathbb{Z},
+\]
+其中负整数情形的二项式系数定义为 $\binom{-m}{k} = (-1)^k \binom{m+k-1}{k}$。此外，算子的留数定义为 $\Res_\partial P = a_{-1}$，形式共轭定义为 $(a\partial^i)^* = (-\partial)^i \circ a$。这两个运算在后续推导双线性恒等式和平方本征函数势（SEP）时反复起到关键作用。
+
+\subsection{Lax 方程、Zakharov--Shabat 方程与 Sato 方程}
+
+引入一阶拟微分算子（KP 系列的 Lax 算子）：
+\[
+    L = \partial + u_2 \partial^{-1} + u_3 \partial^{-2} + u_4 \partial^{-3} + \cdots,
+\]
+记 $B_n = (L^n)_{\ge 0}$。则 KP 系列的无限多个相容流由 Lax 方程给出：
+\begin{notebox}{核心等价刻画（一）：Lax、ZS 与 Sato 方程}
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Lax 方程}：$\displaystyle \frac{\partial L}{\partial t_n} = [B_n, L] = [L, (L^n)_{<0}]$，$n = 1, 2, 3, \dots$
+    \item \textbf{Zakharov--Shabat 零曲率方程}：$\displaystyle \frac{\partial B_m}{\partial t_n} - \frac{\partial B_n}{\partial t_m} + [B_m, B_n] = 0$。
+    \item \textbf{Sato 方程}：引入 dressing（修饰）算子 $W = 1 + w_1 \partial^{-1} + w_2 \partial^{-2} + \cdots$，使得 $L = W \partial W^{-1}$，则
+    \[
+        \frac{\partial W}{\partial t_n} = -(L^n)_{<0} W = B_n W - W \partial^n.
+    \]
+\end{enumerate}
+\end{notebox}
+
+作为低阶具体算例，由广义 Leibniz 规则直接计算可得
+\[
+    B_2 = \partial^2 + 2u_2, \qquad
+    B_3 = \partial^3 + 3u_2 \partial + (3u_3 + 3u_{2,x}).
+\]
+将 $B_2, B_3$ 代入 $(m,n) = (2,3)$ 时的 Zakharov--Shabat 方程并消去 $u_3$（记 $u = u_2, y = t_2, t = t_3$），即可直接还原出经典的 KP 方程（配套仓库中的 Python 符号脚本 \texttt{scripts/verify\_kp\_lax.py} 给出了自动验证）。
+
+\subsection{波函数、双线性恒等式与 $\tau$ 函数}
+
+利用 dressing 算子 $W$ 作用在指数函数 $e^{\xi(t,\lambda)}$（其中 $\xi(t,\lambda) = \sum_{k=1}^{\infty} t_k \lambda^k$）上，定义 Baker--Akhiezer 波函数与共轭波函数：
+\[
+    \psi(t,\lambda) = W\bigl(e^{\xi(t,\lambda)}\bigr), \qquad
+    \psi^*(t,\lambda) = (W^{-1})^*\bigl(e^{-\xi(t,\lambda)}\bigr).
+\]
+它们满足线性谱问题 $L\psi = \lambda\psi$、$\partial_{t_n}\psi = B_n\psi$，并且整个 KP 系列等价于如下关于复谱参数 $\lambda$ 的留数双线性恒等式：
+\[
+    \Res_\lambda \bigl(\psi(t,\lambda)\,\psi^*(t',\lambda)\bigr) = 0, \qquad \forall\, t, t'.
+\]
+进一步地，Sato 理论的核心在于存在单一标量函数 $\tau(t)$（$\tau$ 函数），通过 Miwa 移位 $[\lambda^{-1}] = (\lambda^{-1}, \frac{1}{2}\lambda^{-2}, \frac{1}{3}\lambda^{-3}, \dots)$ 给出波函数的显式表示：
+\[
+    \psi(t,\lambda) = \frac{\tau(t - [\lambda^{-1}])}{\tau(t)} e^{\xi(t,\lambda)}, \qquad
+    \psi^*(t,\lambda) = \frac{\tau(t + [\lambda^{-1}])}{\tau(t)} e^{-\xi(t,\lambda)}.
+\]
+由此还可以得到场变量 $u_2 = \partial_x^2 \ln \tau(t)$，并将双线性恒等式转化为差分型的 \textbf{Fay 三割线恒等式} 以及微分型的 \textbf{Hirota 双线性方程}：
+\[
+    \bigl(D_{t_1}^4 - 4 D_{t_1} D_{t_3} + 3 D_{t_2}^2\bigr)\,\tau \cdot \tau = 0.
+\]
+
+\subsection{KP 系列的谱表示与两类重要对称}
+
+讲义第三章末节重点讨论了 KP 系列的对称性结构，这也是后续进入前沿文献最直接的桥梁之一：
+\begin{itemize}[leftmargin=1.6em]
+    \item \textbf{平方本征函数势（SEP）与谱表示}：对满足 $q_{t_n} = B_n(q)$、$r_{t_n} = -B_n^*(r)$ 的本征函数 $q$ 与共轭本征函数 $r$，定义 $\Omega(q,r) = \int qr\,\mathrm{d}x$，其时间导数可写作 $\Omega(q,r)_{t_n} = \Res_\partial(\partial^{-1} r B_n q \partial^{-1})$，从而导出本征函数借助波函数的谱表示公式。
+    \item \textbf{平方本征函数对称（Ghost Symmetries）}：由本征函数对 $(q,r)$ 构造算子 $q\partial^{-1}r$ 生成的流，与所有 KP 流 $\partial_{t_n}$ 交换，是构造对称约束 KP（$k$-constrained KP）系统的基础。
+    \item \textbf{附加对称（Additional Symmetries）}：引入 Orlov--Schulman 算子 $M = W \bigl(\sum_{k=1}^{\infty} k t_k \partial^{k-1}\bigr) W^{-1}$，满足 $[L, M] = 1$ 与 $\partial_{t_n} M = [B_n, M]$。由 $M^m L^l$ 负幂部分生成的附加对称流 $\partial_{m,l}^* L = -[(M^m L^l)_{<0}, L]$ 构成 $W_{1+\infty}$ 型无穷维李代数。
+\end{itemize}
+
+% ==================== 第三节 ====================
+\section{未来研究方向与论文雏形设想}
+
+目前本人处于研一基础夯实阶段，尚未正式动笔撰写第一篇论文。结合讲义中已经打通的 KP 理论工具，计划在接下来 1--2 个学期内围绕以下三个相对具体、循序渐进的方向做文献精读与试算，从中选定开题与第一篇论文的切入点：
+
+\begin{ideabox}{方向一：KP 系列的对称约束、约化与 Darboux 变换}
+\textbf{问题背景：}标准 KP 系列的 Lax 算子含无穷多个未知场 $u_2, u_3, \dots$。通过对 $L$ 施加微分约化（如 $n$-KdV / Gelfand--Dickey 约化 $(L^n)_{<0}=0$）或对称约束（$L^k = (L^k)_{\ge 0} + \sum_{i=1}^m q_i \partial^{-1} r_i$），可将 KP 系列约化为具有明确物理背景的 $(1+1)$ 维可积系统（如 AKNS、Yajima--Oikawa 等）。\\[4pt]
+\textbf{潜在切入点：}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item 研究带多分量本征函数约束的 KP 系列在规范变换（Darboux / 二元 Darboux 变换）下的协变性；
+    \item 考察约束条件与 $\tau$ 函数 Wronskian / Grammian 行列式解之间的显式对应。
+\end{itemize}
+\end{ideabox}
+
+\begin{ideabox}{方向二：附加对称与 $W_{1+\infty}$ 代数在变形 / 推广系列中的结构}
+\textbf{问题背景：}在经典 KP 系列中，Orlov--Schulman 算子 $M$ 生成的附加对称与顶点算子作用在 $\tau$ 函数上紧密相关。当推广到 BKP、CKP、修改 KP（mKP）或多分量 KP 系列时，附加对称是否保持子系列约束（例如 BKP 的 $L^* = -\partial L \partial^{-1}$ 条件）需要精细构造修正项。\\[4pt]
+\textbf{潜在切入点：}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item 系统梳理 BKP / CKP 系列附加对称的构造方式与代数对易关系；
+    \item 尝试探讨非交换或 $q$-变形 KP 框架下附加对称与 Fay 恒等式的相容性。
+\end{itemize}
+\end{ideabox}
+
+\begin{ideabox}{方向三：符号计算与 AI 辅助工具在可积系统推导中的应用}
+\textbf{问题背景：}可积系统研究涉及大量高阶拟微分算子换位子展开、Hirota 双线性导数化简以及多孤子解检验，手工演算耗时且易出符号错误。\\[4pt]
+\textbf{潜在切入点：}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item 基于 Python（SymPy）搭建轻量的拟微分算子与 Hirota $D$-算子符号验证工具包，自动化核验高阶 $B_n$、流方程及附加对称对易子；
+    \item 结合大语言模型辅助进行文献公式交叉核对、猜想生成与 LaTeX 笔记整理，加速从“读懂讲义”到“产出论文”的研究闭环。
+\end{itemize}
+\end{ideabox}
+
+% ==================== 第四节 ====================
+\section{近期学习与写作计划}
+
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{第 1--2 个月（夯实基础）}：补齐 KP 系列后续章节（自由费米子表示、Sato Grassmannian 与 BKP/CKP/Toda 晶格系列），完善配套的符号验证脚本。
+    \item \textbf{第 3--4 个月（专题精读）}：围绕“对称约束 KP 与附加对称”精读 Dickey《Soliton Equations and Hamiltonian Systems》相关章节及 5--8 篇代表性期刊论文。
+    \item \textbf{第 5--6 个月（论文雏形）}：与导师讨论确定具体子问题，尝试完成一个小而完整的定理推导与算例验证，形成第一篇学术论文的初稿框架。
+\end{enumerate}
+
+\section*{主要参考资料}
+\begin{itemize}[leftmargin=1.6em]
+    \item 研究所内部讲义：《可积系统讲义（KP 系列）》（拟微分算子、Lax/Sato 理论、$\tau$ 函数与对称性部分）。
+    \item L. A. Dickey, \textit{Soliton Equations and Hamiltonian Systems}, 2nd ed., World Scientific, 2003.
+    \item T. Miwa, M. Jimbo, E. Date, \textit{Solitons: Differential Equations, Symmetries and Infinite Dimensional Algebras}, Cambridge University Press, 2000.
+    \item P. G. Grinevich, A. Yu. Orlov, ``Virasoro action on Riemann surfaces, Grassmannians, $\det \bar{\partial}_J$ and Segal--Wilson $\tau$-function,'' \textit{Problems of Modern Quantum Field Theory}, 1989.
+\end{itemize}
+
+\end{document}
