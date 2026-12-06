@@ -14,7 +14,7 @@
 % ---------- 字体 ----------
 \setCJKmainfont{Kaiti SC}
 
-% ---------- 配色（沿用讲义笔记风格） ----------
+% ---------- 配色 ----------
 \definecolor{ptblue}{HTML}{3A7CA5}
 \definecolor{ptgreen}{HTML}{2E8B57}
 \definecolor{lightgreen}{HTML}{F1F8F2}
@@ -34,7 +34,7 @@
 % ---------- 页眉页脚 ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\color{ptblue}KP 系列学习笔记与研究方向初探}
+\fancyhead[L]{\color{ptblue}可积系统（KP 系列）科研基础梳理与研究方向构想}
 \fancyhead[R]{\color{ptblue}第 \thepage\ 页}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{ptblue}\leaders\hrule height 0.5pt\hfill}}
@@ -76,27 +76,27 @@
 
 % ==================== 标题区 ====================
 \begin{center}
-    {\zihao{2}\bfseries\color{ptblue!75!black} KP 系列学习笔记与未来研究方向初探}\\[0.5em]
-    {\zihao{4}\color{ptgreen} ——可积系统研究所研一阶段文献研读与论文写作雏形梳理}\\[0.8em]
+    {\zihao{2}\bfseries\color{ptblue!75!black} 可积系统（KP 系列）科研基础梳理与研究方向构想}\\[0.5em]
+    {\zihao{4}\color{ptgreen} ——可积系统研究所硕士阶段科研知识储备与论文雏形}\\[0.8em]
     {\zihao{-4}\color{gray} 作者：可积系统研究所硕士一年级在读 \quad|\quad 整理日期：\today}
 \end{center}
 
 \vspace{4pt}
 \begin{tcolorbox}[colback=softgray, colframe=ptblue!40, boxrule=0.6pt]
-\textbf{说明：}本文档并非正式学术论文，而是本人进入可积系统研究所研一阶段后，围绕经典 KP（Kadomtsev--Petviashvili）系列讲义与基础文献整理的学习笔记，以及对后续开题与第一篇论文写作方向的初步构想。文中主要梳理了拟微分算子、Lax 方程、Sato 理论、$\tau$ 函数、双线性恒等式与对称性之间的主线逻辑，并结合自身兴趣提出若干后续可切入的具体问题。
+\textbf{说明：}本文档为本人进入可积系统研究所研一阶段后，围绕经典 KP（Kadomtsev--Petviashvili）系列核心理论与基础文献整理的科研知识储备，以及对后续开题与首篇学术论文写作方向的初步构想（非正式发表论文）。文中重点梳理了拟微分算子、Lax 方程、Sato 理论、$\tau$ 函数、双线性恒等式与对称性之间的逻辑主线，并提出若干具有可操作性的研究切入点。
 \end{tcolorbox}
 
 \tableofcontents
 \vspace{8pt}
 
 % ==================== 第一节 ====================
-\section{学习背景与整体知识脉络}
+\section{研究背景与理论知识脉络}
 
 在经典可积系统的研究中，KdV 方程是 $(1+1)$ 维孤子理论的原型，而 KP 方程则是将其自然推广至 $(2+1)$ 维的代表性非线性偏微分方程：
 \[
     \partial_x \bigl(4 u_t - u_{xxx} - 12 u u_x\bigr) = 3 u_{yy}.
 \]
-在研一上学期系统研读研究所《可积系统讲义（KP 系列）》的过程中，最直观的感受是：KP 系列的优美之处并不只是单个偏微分方程的可解性，而在于它可以通过\textbf{多种彼此等价的代数与分析框架}统一刻画。将讲义各章内容串联起来，可以概括为如下一条核心主线：
+在研一阶段系统研读 KP 系列基础理论与经典文献的过程中，最直观的感受是：KP 系列的优美之处并不只是单个偏微分方程的可解性，而在于它可以通过\textbf{多种彼此等价的代数与分析框架}统一刻画。将其核心理论体系串联起来，可以概括为如下一条主线：
 \[
     \text{拟微分算子代数}
     \longrightarrow \text{Lax / ZS 方程}
@@ -175,7 +175,7 @@
 
 \subsection{KP 系列的谱表示与两类重要对称}
 
-讲义第三章末节重点讨论了 KP 系列的对称性结构，这也是后续进入前沿文献最直接的桥梁之一：
+KP 系列的对称性结构是经典理论与当前前沿研究之间最直接的桥梁之一：
 \begin{itemize}[leftmargin=1.6em]
     \item \textbf{平方本征函数势（SEP）与谱表示}：对满足 $q_{t_n} = B_n(q)$、$r_{t_n} = -B_n^*(r)$ 的本征函数 $q$ 与共轭本征函数 $r$，定义 $\Omega(q,r) = \int qr\,\mathrm{d}x$，其时间导数可写作 $\Omega(q,r)_{t_n} = \Res_\partial(\partial^{-1} r B_n q \partial^{-1})$，从而导出本征函数借助波函数的谱表示公式。
     \item \textbf{平方本征函数对称（Ghost Symmetries）}：由本征函数对 $(q,r)$ 构造算子 $q\partial^{-1}r$ 生成的流，与所有 KP 流 $\partial_{t_n}$ 交换，是构造对称约束 KP（$k$-constrained KP）系统的基础。
@@ -185,7 +185,7 @@
 % ==================== 第三节 ====================
 \section{未来研究方向与论文雏形设想}
 
-目前本人处于研一基础夯实阶段，尚未正式动笔撰写第一篇论文。结合讲义中已经打通的 KP 理论工具，计划在接下来 1--2 个学期内围绕以下三个相对具体、循序渐进的方向做文献精读与试算，从中选定开题与第一篇论文的切入点：
+目前本人处于研一科研积累阶段，尚未正式动笔撰写第一篇论文。结合目前已经打通的 KP 理论工具，计划在接下来 1--2 个学期内围绕以下三个相对具体、循序渐进的方向做文献精读与试算，从中选定开题与首篇论文的切入点：
 
 \begin{ideabox}{方向一：KP 系列的对称约束、约化与 Darboux 变换}
 \textbf{问题背景：}标准 KP 系列的 Lax 算子含无穷多个未知场 $u_2, u_3, \dots$。通过对 $L$ 施加微分约化（如 $n$-KdV / Gelfand--Dickey 约化 $(L^n)_{<0}=0$）或对称约束（$L^k = (L^k)_{\ge 0} + \sum_{i=1}^m q_i \partial^{-1} r_i$），可将 KP 系列约化为具有明确物理背景的 $(1+1)$ 维可积系统（如 AKNS、Yajima--Oikawa 等）。\\[4pt]
@@ -210,7 +210,7 @@
 \textbf{潜在切入点：}
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
     \item 基于 Python（SymPy）搭建轻量的拟微分算子与 Hirota $D$-算子符号验证工具包，自动化核验高阶 $B_n$、流方程及附加对称对易子；
-    \item 结合大语言模型辅助进行文献公式交叉核对、猜想生成与 LaTeX 笔记整理，加速从“读懂讲义”到“产出论文”的研究闭环。
+    \item 结合大语言模型辅助进行文献公式交叉核对、猜想生成与 LaTeX 科研文档整理，加速从“理论储备”到“论文产出”的研究闭环。
 \end{itemize}
 \end{ideabox}
 
@@ -225,9 +225,9 @@
 
 \section*{主要参考资料}
 \begin{itemize}[leftmargin=1.6em]
-    \item 研究所内部讲义：《可积系统讲义（KP 系列）》（拟微分算子、Lax/Sato 理论、$\tau$ 函数与对称性部分）。
     \item L. A. Dickey, \textit{Soliton Equations and Hamiltonian Systems}, 2nd ed., World Scientific, 2003.
     \item T. Miwa, M. Jimbo, E. Date, \textit{Solitons: Differential Equations, Symmetries and Infinite Dimensional Algebras}, Cambridge University Press, 2000.
+    \item M. Sato, Y. Sato, ``Soliton equations as dynamical systems on infinite dimensional Grassmann manifold,'' \textit{Nonlinear PDE in Applied Science}, North-Holland, 1983.
     \item P. G. Grinevich, A. Yu. Orlov, ``Virasoro action on Riemann surfaces, Grassmannians, $\det \bar{\partial}_J$ and Segal--Wilson $\tau$-function,'' \textit{Problems of Modern Quantum Field Theory}, 1989.
 \end{itemize}
 
